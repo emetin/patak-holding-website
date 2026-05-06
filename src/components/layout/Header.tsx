@@ -1,13 +1,12 @@
 import Link from "next/link";
+import BrandLogo from "@/components/layout/BrandLogo";
 import { navigationItems } from "@/data/navigation";
 import styles from "@/css/layout/header.module.css";
 
 export default function Header() {
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.logo} aria-label="Patak Holding Home">
-        Patak Holding
-      </Link>
+      <BrandLogo variant="green" />
 
       <nav className={styles.nav} aria-label="Main navigation">
         {navigationItems.map((item) => (
@@ -17,7 +16,7 @@ export default function Header() {
         ))}
       </nav>
 
-      <Link href="/contact" className={styles.cta}>
+      <Link href="/contactus" className={styles.cta}>
         Contact
       </Link>
     </header>

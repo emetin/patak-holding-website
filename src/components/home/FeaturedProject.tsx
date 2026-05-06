@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { featuredProject } from "@/data/company";
 import Reveal from "@/components/ui/Reveal";
@@ -7,11 +8,17 @@ export default function FeaturedProject() {
   return (
     <section className={styles.section}>
       <div className={styles.panel}>
-        <div className={styles.visualArea}>
-          <div className={styles.visualCard}>
-            <span>Baran Townhouses</span>
+        <Reveal>
+          <div className={styles.visualArea}>
+            <Image
+              src="/images/home/baran.png"
+              alt="Baran Townhouses"
+              width={1200}
+              height={900}
+              className={styles.image}
+            />
           </div>
-        </div>
+        </Reveal>
 
         <div className={styles.content}>
           <Reveal>

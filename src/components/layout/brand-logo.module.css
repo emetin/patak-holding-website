@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-width: 0;
+}
+
+.logoImage {
+  width: auto;
+  height: auto;
+  max-width: 168px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .logoImage {
+    max-width: 138px;
+    max-height: 40px;
+  }
+}

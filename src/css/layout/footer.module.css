@@ -6,13 +6,13 @@
 .inner {
   position: relative;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 36px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 34px;
   width: min(100%, var(--container));
   margin: 0 auto;
-  padding: 44px;
+  padding: 42px;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: 28px;
   background:
     linear-gradient(135deg, rgba(23, 115, 50, 0.16), rgba(23, 115, 50, 0)),
     var(--color-dark);
@@ -23,25 +23,21 @@
   content: "";
   position: absolute;
   top: 0;
-  left: 44px;
-  right: 44px;
+  left: 42px;
+  right: 42px;
   height: 4px;
   border-radius: 999px;
   background: var(--color-brand);
 }
 
-.brand {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 30px;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #ffffff;
+.brandArea {
+  display: grid;
+  align-content: start;
+  gap: 16px;
 }
 
 .text {
   max-width: 430px;
-  margin-top: 14px;
   color: rgba(255, 255, 255, 0.72);
   font-size: 15px;
   line-height: 1.7;
@@ -51,17 +47,24 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 9px;
   align-content: flex-start;
+  min-width: 0;
 }
 
 .links a {
-  padding: 9px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 13px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.76);
   font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
   transition:
     background 220ms var(--ease-premium),
     color 220ms var(--ease-premium),
@@ -74,18 +77,36 @@
   color: #ffffff;
 }
 
-@media (max-width: 760px) {
+.bottom {
+  width: min(100%, var(--container));
+  margin: 12px auto 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
   .inner {
     grid-template-columns: 1fr;
-    padding: 30px;
-  }
-
-  .inner::before {
-    left: 30px;
-    right: 30px;
+    padding: 32px;
   }
 
   .links {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    padding: 0 14px 20px;
+  }
+
+  .inner {
+    padding: 28px;
+    border-radius: 22px;
+  }
+
+  .inner::before {
+    left: 28px;
+    right: 28px;
   }
 }

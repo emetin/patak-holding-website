@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: "Patak Holding | Real Estate & Investment",
   description:
     "Patak Holding develops and manages real estate projects with a focus on quality, trust, sustainability, and long-term value creation.",
+  icons: {
+    icon: "/images/logo/favicon.png",
+    shortcut: "/images/logo/favicon.png",
+    apple: "/images/logo/favicon.png",
+  },
 };
 
 export default function RootLayout({

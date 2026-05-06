@@ -18,32 +18,15 @@
 
 .visualArea {
   min-height: 440px;
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
+  overflow: hidden;
   border-radius: calc(var(--radius-xl) - 16px);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0)),
-    linear-gradient(135deg, #3e4138, #161a16);
+  background: var(--color-dark-soft);
 }
 
-.visualCard {
+.image {
   width: 100%;
-  min-height: 138px;
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-}
-
-.visualCard span {
-  font-family: var(--font-heading);
-  font-size: clamp(30px, 4.2vw, 58px);
-  line-height: 0.98;
-  letter-spacing: -0.052em;
+  height: 100%;
+  object-fit: cover;
 }
 
 .content {
@@ -85,7 +68,7 @@
   background: #ffffff;
   color: var(--color-dark);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   transition:
     transform 240ms var(--ease-premium),
     background 240ms var(--ease-premium),
