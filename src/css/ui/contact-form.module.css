@@ -1,0 +1,76 @@
+.form {
+  display: grid;
+  gap: 15px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  padding: 15px 16px;
+  outline: none;
+  transition:
+    border-color 220ms var(--ease-premium),
+    background 220ms var(--ease-premium);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--color-brand);
+  background: #ffffff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.button {
+  width: fit-content;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    transform 240ms var(--ease-premium),
+    background 240ms var(--ease-premium);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background: var(--color-brand-dark);
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
