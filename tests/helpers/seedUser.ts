@@ -1,46 +1,22 @@
 import { getPayload } from 'payload'
 import config from '../../src/payload.config.js'
-
+import { randomUUID } from 'node:crypto'
 export const testUser = {
-  email: 'dev@payloadcms.com',
-  password: 'test',
+  email: `qa-admin-${randomUUID()}@example.invalid`,
+  password: randomUUID(),
 }
-
-/**
- * Seeds a test user for e2e admin tests.
- */
-export async function seedTestUser(): Promise<void> {
+let fixtureId: string | undefined
+export async function seedTestUser() {
   const payload = await getPayload({ config })
-
-  // Delete existing test user if any
-  await payload.delete({
+  const fixture = await payload.create({
     collection: 'users',
-    where: {
-      email: {
-        equals: testUser.email,
-      },
-    },
+    data: { ...testUser, role: 'admin', name: 'Automated QA' },
   })
-
-  // Create fresh test user
-  await payload.create({
-    collection: 'users',
-    data: testUser,
-  })
+  fixtureId = fixture.id
 }
-
-/**
- * Cleans up test user after tests
- */
-export async function cleanupTestUser(): Promise<void> {
+export async function cleanupTestUser() {
+  if (!fixtureId) return
   const payload = await getPayload({ config })
-
-  await payload.delete({
-    collection: 'users',
-    where: {
-      email: {
-        equals: testUser.email,
-      },
-    },
-  })
+  await payload.delete({ collection: 'users', id: fixtureId })
+  fixtureId = undefined
 }

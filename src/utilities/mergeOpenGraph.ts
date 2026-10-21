@@ -3,14 +3,19 @@ import { getServerSideURL } from './getURL'
 
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
-  description: 'An open-source website built with Payload and Next.js.',
+  description:
+    'Construction, real estate and residential leasing. Explore Patak Holdings’ project portfolio.',
+  url: getServerSideURL(),
   images: [
     {
-      url: `${getServerSideURL()}/website-template-OG.webp`,
+      url: `${getServerSideURL()}/projects/updated-2026/baran-hero.webp`,
+      width: 1920,
+      height: 1080,
+      alt: 'Patak Holdings — Completed Baran Townhouses in Miami',
     },
   ],
-  siteName: 'Payload Website Template',
-  title: 'Payload Website Template',
+  siteName: 'Patak Holdings',
+  title: 'Patak Holdings',
 }
 
 export const mergeOpenGraph = (og?: Metadata['openGraph']): Metadata['openGraph'] => {

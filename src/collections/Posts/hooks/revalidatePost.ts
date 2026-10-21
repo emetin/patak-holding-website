@@ -1,6 +1,6 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePath, revalidateTag } from '@/utilities/revalidate'
 
 import type { Post } from '../../../payload-types'
 
@@ -16,16 +16,21 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
       payload.logger.info(`Revalidating post at path: ${path}`)
 
       revalidatePath(path)
+      revalidatePath('/posts', 'layout')
       revalidateTag('posts-sitemap', 'max')
     }
 
     // If the post was previously published, we need to revalidate the old path
-    if (previousDoc._status === 'published' && doc._status !== 'published') {
+    if (
+      previousDoc?._status === 'published' &&
+      (doc._status !== 'published' || doc.slug !== previousDoc.slug)
+    ) {
       const oldPath = `/posts/${previousDoc.slug}`
 
       payload.logger.info(`Revalidating old post at path: ${oldPath}`)
 
       revalidatePath(oldPath)
+      revalidatePath('/posts', 'layout')
       revalidateTag('posts-sitemap', 'max')
     }
   }
@@ -37,6 +42,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { 
     const path = `/posts/${doc?.slug}`
 
     revalidatePath(path)
+    revalidatePath('/posts', 'layout')
     revalidateTag('posts-sitemap', 'max')
   }
 

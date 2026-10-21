@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 
-import { RelatedPosts } from '@/blocks/RelatedPosts/Component'
+import { RelatedReading } from '@/components/Patak/RelatedReading'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import { draftMode } from 'next/headers'
+import { getPatakData } from '@/content/getPatakData'
 import React, { cache } from 'react'
-import RichText from '@/components/RichText'
+import { ArticleBody } from '@/components/Patak/ArticleBody'
 
-import type { Post } from '@/payload-types'
+import Link from 'next/link'
 
 import { PostHero } from '@/heros/PostHero'
 import { generateMeta } from '@/utilities/generateMeta'
@@ -42,17 +42,17 @@ type Args = {
 }
 
 export default async function Post({ params: paramsPromise }: Args) {
-  const { isEnabled: draft } = await draftMode()
+  const { draft } = await getPatakData()
   const { slug = '' } = await paramsPromise
   // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  const decodedSlug = slug
   const url = '/posts/' + decodedSlug
   const post = await queryPostBySlug({ slug: decodedSlug })
 
   if (!post) return <PayloadRedirects url={url} />
 
   return (
-    <article className="pt-16 pb-16">
+    <main id="main-content" className="patak-page patak-journal-detail">
       <PageClient />
 
       {/* Allows redirects for valid pages too */}
@@ -62,32 +62,53 @@ export default async function Post({ params: paramsPromise }: Args) {
 
       <PostHero post={post} />
 
+      <ArticleBody post={post} />
+      {post.callToAction?.url && post.callToAction.label && (
+        <section className="patak-section patak-wrap patak-article-next">
+          <div>
+            <p className="patak-eyebrow">Your next step</p>
+            <h2>{post.callToAction.heading}</h2>
+            <p>{post.callToAction.text}</p>
+          </div>
+          <Link className="patak-button" href={post.callToAction.url}>
+            {post.callToAction.label} →
+          </Link>
+        </section>
+      )}
       <div className="flex flex-col items-center gap-4 pt-8">
         <div className="container">
-          <RichText className="max-w-[48rem] mx-auto" data={post.content} enableGutter={false} />
-          {post.relatedPosts && post.relatedPosts.length > 0 && (
-            <RelatedPosts
-              className="mt-12 max-w-[52rem] lg:grid lg:grid-cols-subgrid col-start-1 col-span-3 grid-rows-[2fr]"
-              docs={post.relatedPosts.filter((post) => typeof post === 'object')}
-            />
+          {!post.callToAction?.url && typeof post.relatedProject === 'object' && post.relatedProject && (
+            <p className="patak-wrap patak-journal-related">
+              <Link
+                className="patak-text-link"
+                href={
+                  post.relatedProject.slug === 'baran-townhouses'
+                    ? '/baran-townhouses'
+                    : `/projects/${post.relatedProject.slug}`
+                }
+              >
+                Explore {post.relatedProject.name} →
+              </Link>
+            </p>
           )}
         </div>
       </div>
-    </article>
+      <RelatedReading posts={(post.relatedPosts || []).filter((related): related is import('@/payload-types').Post => typeof related === 'object' && related !== null)} />
+    </main>
   )
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
   // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  const decodedSlug = slug
   const post = await queryPostBySlug({ slug: decodedSlug })
 
   return generateMeta({ doc: post })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
-  const { isEnabled: draft } = await draftMode()
+  const { draft } = await getPatakData()
 
   const payload = await getPayload({ config: configPromise })
 

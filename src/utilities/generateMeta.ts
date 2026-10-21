@@ -4,16 +4,18 @@ import type { Media, Page, Post, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
+import { getPatakData } from '@/content/getPatakData'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
 
-  let url = serverUrl + '/website-template-OG.webp'
+  let url = serverUrl + '/projects/updated-2026/baran-hero.webp'
 
   if (image && typeof image === 'object' && 'url' in image) {
     const ogUrl = image.sizes?.og?.url
 
-    url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
+    const imageURL = ogUrl || image.url
+    if (imageURL) url = new URL(imageURL, serverUrl).toString()
   }
 
   return url
@@ -24,13 +26,24 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc } = args
 
-  const ogImage = getImageURL(doc?.meta?.image)
+  const { settings } = await getPatakData()
+  const ogImage = getImageURL(doc?.meta?.image || settings.socialImage)
 
   const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+    ? /\|\s*Patak Holdings\s*$/i.test(doc.meta.title)
+      ? doc.meta.title
+      : doc.meta.title + ' | Patak Holdings'
+    : doc?.title
+      ? `${doc.title} | Patak Holdings`
+      : 'Patak Holdings'
+
+  const path =
+    !doc?.slug || doc.slug === 'home'
+      ? '/'
+      : `${doc && 'content' in doc ? '/posts' : ''}/${doc.slug}`
 
   return {
+    alternates: { canonical: path },
     description: doc?.meta?.description,
     openGraph: mergeOpenGraph({
       description: doc?.meta?.description || '',
@@ -42,7 +55,7 @@ export const generateMeta = async (args: {
           ]
         : undefined,
       title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
+      url: path,
     }),
     title,
   }

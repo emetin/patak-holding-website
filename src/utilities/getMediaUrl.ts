@@ -15,5 +15,7 @@ export const getMediaUrl = (url: string | null | undefined, cacheTag?: string | 
     cacheTag = encodeURIComponent(cacheTag)
   }
 
-  return cacheTag ? `${url}?${cacheTag}` : url
+  if (!cacheTag) return url
+  const [base, fragment] = url.split('#', 2)
+  return `${base}${base.includes('?') ? '&' : '?'}v=${cacheTag}${fragment ? `#${fragment}` : ''}`
 }

@@ -1,6 +1,7 @@
 import type { Media } from '@/payload-types'
 
 export const image1: Omit<Media, 'createdAt' | 'id' | 'updatedAt'> = {
+  kind: 'photograph',
   alt: 'Curving abstract shapes with an orange and blue gradient',
   caption: {
     root: {
@@ -65,3 +66,4 @@ export const image1: Omit<Media, 'createdAt' | 'id' | 'updatedAt'> = {
     },
   },
 }
+

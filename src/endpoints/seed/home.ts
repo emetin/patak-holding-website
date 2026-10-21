@@ -13,6 +13,7 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
   return {
     slug: 'home',
     _status: 'published',
+    presentation: 'blocks',
     hero: {
       type: 'highImpact',
       links: [
@@ -673,3 +674,4 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
     title: 'Home',
   }
 }
+

@@ -1,6 +1,6 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidatePath, revalidateTag } from '@/utilities/revalidate'
 
 import type { Page } from '../../../payload-types'
 
@@ -20,7 +20,10 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
     }
 
     // If the page was previously published, we need to revalidate the old path
-    if (previousDoc?._status === 'published' && doc._status !== 'published') {
+    if (
+      previousDoc?._status === 'published' &&
+      (doc._status !== 'published' || doc.slug !== previousDoc.slug)
+    ) {
       const oldPath = previousDoc.slug === 'home' ? '/' : `/${previousDoc.slug}`
 
       payload.logger.info(`Revalidating old page at path: ${oldPath}`)

@@ -4,6 +4,7 @@ node_modules
 .DS_Store
 .env
 .next
+.next-build/
 next-env.d.ts
 .vercel
 
@@ -25,3 +26,4 @@ node_modules/
 *.tsbuildinfo
 .env.*
 !.env.example
+/tmp/

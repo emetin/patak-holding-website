@@ -2,16 +2,20 @@ import type { Metadata } from 'next'
 
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
-import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
+import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { homeStatic } from '@/endpoints/seed/home-static'
+import { isPatakSlug, pageContent } from '@/content/patak'
+import { PatakPage } from '@/components/Patak/Page'
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+import { getPatakData, mediaURL } from '@/content/getPatakData'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { serializeSections } from '@/content/cms/serialize'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -34,7 +38,16 @@ export async function generateStaticParams() {
       return { slug }
     })
 
-  return params
+  return [
+    ...new Map(
+      [
+        ...params,
+        ...Object.keys(pageContent)
+          .filter((slug) => slug !== 'home')
+          .map((slug) => ({ slug })),
+      ].map((item) => [item.slug, item]),
+    ).values(),
+  ]
 }
 
 type Args = {
@@ -46,18 +59,49 @@ type Args = {
 export default async function Page({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
   const { slug = 'home' } = await paramsPromise
-  // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  // Next.js already decodes route parameters.
+  const decodedSlug = slug
   const url = '/' + decodedSlug
-  let page: RequiredDataFromCollectionSlug<'pages'> | null
-
-  page = await queryPageBySlug({
+  const page = await queryPageBySlug({
     slug: decodedSlug,
   })
 
-  // Remove this code once your website is seeded
-  if (!page && slug === 'home') {
-    page = homeStatic
+  if (isPatakSlug(decodedSlug) && (!page || page.presentation !== 'blocks')) {
+    const { settings } = await getPatakData()
+    if (!page && settings.fallbackContent === false) return <PayloadRedirects url={url} />
+    return (
+      <>
+        <PageClient />
+        {draft && <LivePreviewListener />}
+        <PatakPage
+          slug={decodedSlug}
+          additionalContent={
+            page?.additionalSections?.length ? (
+              <RenderBlocks blocks={page.additionalSections} />
+            ) : undefined
+          }
+          copy={
+            page
+              ? {
+                  title: page.websiteContent?.heading || page.title,
+                  description: page.websiteContent?.introduction || '',
+                  sections: serializeSections(page.sections),
+                  eyebrow: page.websiteContent?.eyebrow || undefined,
+                  caption: page.websiteContent?.caption || undefined,
+                  button: page.websiteContent?.button || undefined,
+                  secondaryButton: page.websiteContent?.secondaryButton || undefined,
+                  heading: page.websiteContent?.heading || undefined,
+                  introduction: page.websiteContent?.introduction || undefined,
+                  heroImage: mediaURL(page.websiteContent?.heroImage),
+                  storyTitle: page.websiteContent?.storyTitle || undefined,
+                  storyLead: page.websiteContent?.storyLead || undefined,
+                  storyBody: page.websiteContent?.storyBody || undefined,
+                }
+              : undefined
+          }
+        />
+      </>
+    )
   }
 
   if (!page) {
@@ -67,7 +111,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   const { hero, layout } = page
 
   return (
-    <article className="pt-16 pb-24">
+    <article id="main-content" className="pt-16 pb-24">
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
@@ -82,17 +126,27 @@ export default async function Page({ params: paramsPromise }: Args) {
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = 'home' } = await paramsPromise
-  // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  const decodedSlug = slug
   const page = await queryPageBySlug({
     slug: decodedSlug,
   })
 
+  if (!page && isPatakSlug(decodedSlug)) {
+    const content = pageContent[decodedSlug]
+    const title = `${content.title} | Patak Holdings`
+    const path = decodedSlug === 'home' ? '/' : `/${decodedSlug}`
+    return {
+      title,
+      description: content.description,
+      alternates: { canonical: path },
+      openGraph: mergeOpenGraph({ title, description: content.description, url: path }),
+    }
+  }
   return generateMeta({ doc: page })
 }
 
 const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
-  const { isEnabled: draft } = await draftMode()
+  const { draft } = await getPatakData()
 
   const payload = await getPayload({ config: configPromise })
 

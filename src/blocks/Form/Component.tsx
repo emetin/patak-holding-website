@@ -1,5 +1,5 @@
 'use client'
-import type { FormFieldBlock, Form as FormType } from '@payloadcms/plugin-form-builder/types'
+import type { Form as FormType } from '@payloadcms/plugin-form-builder/types'
 
 import { useRouter } from 'next/navigation'
 import React, { useCallback, useState } from 'react'
@@ -31,8 +31,23 @@ export const FormBlock: React.FC<
     introContent,
   } = props
 
-  const formMethods = useForm({
-    defaultValues: formFromProps.fields,
+  const formMethods = useForm<Record<string, unknown>>({
+    defaultValues: Object.fromEntries(
+      (formFromProps.fields || []).flatMap((field) =>
+        'name' in field && field.name
+          ? [
+              [
+                field.name,
+                'defaultValue' in field
+                  ? field.defaultValue
+                  : field.blockType === 'checkbox'
+                    ? false
+                    : '',
+              ],
+            ]
+          : [],
+      ),
+    ),
   })
   const {
     control,
@@ -47,14 +62,14 @@ export const FormBlock: React.FC<
   const router = useRouter()
 
   const onSubmit = useCallback(
-    (data: FormFieldBlock[]) => {
+    (data: Record<string, unknown>) => {
       let loadingTimerID: ReturnType<typeof setTimeout>
       const submitForm = async () => {
         setError(undefined)
 
         const dataToSend = Object.entries(data).map(([name, value]) => ({
           field: name,
-          value,
+          value: value == null ? '' : String(value),
         }))
 
         // delay loading indicator by 1s

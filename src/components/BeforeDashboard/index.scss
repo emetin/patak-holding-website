@@ -1,24 +1,188 @@
-@import '@payloadcms/ui/scss';
-
 .dashboard .before-dashboard {
-  margin-bottom: base(1.5);
-
-  &__banner {
-    & h4 {
-      margin: 0;
+  margin-bottom: 28px;
+  &__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  &__eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--theme-elevation-600);
+    margin: 0 0 12px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 30px;
+  }
+  &__heading p {
+    margin-bottom: 0;
+  }
+  &__website {
+    padding: 12px 18px;
+    border: 1px solid var(--theme-elevation-200);
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  &__card {
+    text-decoration: none;
+    padding: 18px;
+    border: 1px solid var(--theme-elevation-200);
+    border-top: 2px solid #176b3a;
+    border-radius: 10px;
+    background: var(--theme-elevation-50);
+  }
+  &__card:hover {
+    border-color: #176b3a;
+  }
+  &__card:focus-visible,
+  &__shortcuts a:focus-visible,
+  &__website:focus-visible {
+    outline: 2px solid #176b3a;
+    outline-offset: 3px;
+  }
+  &__card h3 {
+    font-size: 17px;
+    margin: 12px 0 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  &__card p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--theme-elevation-650);
+  }
+  &__count {
+    font-size: 28px;
+    font-weight: 600;
+  }
+  &__shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+  }
+  &__shortcuts a {
+    padding: 10px 14px;
+    border: 1px solid var(--theme-elevation-200);
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  &__help details {
+    border-top: 1px solid var(--theme-elevation-200);
+    padding: 18px 0;
+  }
+  &__help summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  &__help p,
+  &__help ul {
+    margin-top: 16px;
+    line-height: 1.8;
+    max-width: 1000px;
+  }
+  @media (max-width: 1000px) {
+    &__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-
-  &__instructions {
-    list-style: decimal;
-    margin-bottom: base(0.5);
-
-    & li {
-      width: 100%;
+  @media (max-width: 600px) {
+    &__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-  }
-
-  & a:hover {
-    opacity: 0.85;
+    &__heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    &__eyebrow {
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+    &__heading p:not(.before-dashboard__eyebrow) {
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 34ch;
+    }
+    &__website {
+      padding: 8px 12px;
+      font-size: 12px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+    }
+    &__card {
+      padding: 13px 12px;
+      min-width: 0;
+    }
+    &__count {
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -0.7px;
+      font-variant-numeric: tabular-nums;
+    }
+    &__card h3 {
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.35;
+      margin: 9px 0 6px;
+      letter-spacing: -0.15px;
+    }
+    &__card h3 > span {
+      flex-shrink: 0;
+      color: #176b3a;
+    }
+    &__card p {
+      font-size: 11px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    &__shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0;
+    }
+    &__shortcuts a {
+      display: flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.35;
+      border-radius: 8px;
+    }
+    &__help details {
+      padding: 13px 0;
+      font-size: 12px;
+    }
+    &__help summary {
+      min-height: 28px;
+      align-content: center;
+    }
+    &__help p,
+    &__help ul {
+      line-height: 1.6;
+      margin-top: 10px;
+    }
   }
 }

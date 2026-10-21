@@ -12,7 +12,7 @@ const mongo = await MongoMemoryReplSet.create({
   instanceOpts: [{ port: 27018, dbPath: dataDir, storageEngine: 'wiredTiger' }],
   replSet: { name: 'patak-local', count: 1, storageEngine: 'wiredTiger', ip: '127.0.0.1' },
 })
-console.log('Yerel MongoDB hazır. Veriler .local/mongodb klasöründe saklanır.')
+console.log('Local MongoDB is ready. Data is stored in .local/mongodb.')
 const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '--hostname', '127.0.0.1'], {
   stdio: 'inherit',
   env: { ...process.env, DATABASE_URL: mongo.getUri('patak-website') },

@@ -1,25 +1,41 @@
 'use client'
-
 import React from 'react'
-
 import type { Header as HeaderType } from '@/payload-types'
-
 import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
 import { SearchIcon } from 'lucide-react'
-
-export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
-  const navItems = data?.navItems || []
-
+import { usePathname } from 'next/navigation'
+export const HeaderNav: React.FC<{ data: HeaderType; onNavigate?: () => void }> = ({
+  data,
+  onNavigate,
+}) => {
+  const pathname = usePathname()
   return (
-    <nav className="flex gap-3 items-center">
-      {navItems.map(({ link }, i) => {
-        return <CMSLink key={i} {...link} appearance="link" />
+    <nav className="patak-nav" aria-label="Main navigation" onClick={onNavigate}>
+      {(data.navItems || []).map(({ link }, index) => {
+        const reference = link.reference?.value
+        const slug = typeof reference === 'object' ? reference?.slug : undefined
+        const href =
+          link.type === 'reference' && slug
+            ? slug === 'home' && link.reference?.relationTo === 'pages'
+              ? '/'
+              : `/${link.reference?.relationTo === 'posts' ? 'posts/' : ''}${slug}`
+            : link.url
+        return (
+          <CMSLink
+            key={index}
+            {...link}
+            appearance="inline"
+            aria-current={pathname === href ? 'page' : undefined}
+          />
+        )
       })}
-      <Link href="/search">
-        <span className="sr-only">Search</span>
-        <SearchIcon className="w-5 text-primary" />
-      </Link>
+      {data.showSearch && (
+        <Link href="/search">
+          <span className="sr-only">Search</span>
+          <SearchIcon size={20} />
+        </Link>
+      )}
     </nav>
   )
 }

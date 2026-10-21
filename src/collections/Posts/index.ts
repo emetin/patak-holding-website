@@ -9,8 +9,8 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { contentEditors, publishedOrEditor } from '@/access/roles'
+
 import { Banner } from '../../blocks/Banner/config'
 import { Code } from '../../blocks/Code/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
@@ -29,11 +29,12 @@ import { slugField } from 'payload'
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
+  labels: { singular: 'Post', plural: 'Blog' },
   access: {
-    create: authenticated,
-    delete: authenticated,
-    read: authenticatedOrPublished,
-    update: authenticated,
+    create: contentEditors,
+    delete: contentEditors,
+    read: publishedOrEditor,
+    update: contentEditors,
   },
   // This config controls what's populated by default when a post is referenced
   // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
@@ -48,6 +49,9 @@ export const Posts: CollectionConfig<'posts'> = {
     },
   },
   admin: {
+    group: 'Content',
+    description:
+      'Write the article in Content; add photographs with the editor Media block and set the cover image. Save draft → Preview → Publish changes. For automatic publication, use the arrow beside Publish → Schedule publish, choose Publish, date and timezone, then Save. Published At is the display date, not the scheduler.',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -66,6 +70,37 @@ export const Posts: CollectionConfig<'posts'> = {
     useAsTitle: 'title',
   },
   fields: [
+    { name: 'editorialKey', type: 'text', unique: true, admin: { hidden: true } },
+    { name: 'byline', label: 'Editorial byline', type: 'text', defaultValue: 'Patak Holdings' },
+    { name: 'coverCaption', label: 'Cover caption', type: 'text' },
+    {
+      name: 'keyPoints',
+      label: 'Key points',
+      type: 'array',
+      admin: { initCollapsed: true },
+      fields: [{ name: 'text', type: 'text', required: true }],
+    },
+    {
+      name: 'callToAction',
+      label: 'Article next step',
+      type: 'group',
+      fields: [
+        { name: 'heading', type: 'text' },
+        { name: 'text', type: 'textarea' },
+        { name: 'label', label: 'Link label', type: 'text' },
+        {
+          name: 'url',
+          label: 'Website path',
+          type: 'text',
+          validate: (value: unknown) =>
+            !value ||
+            (typeof value === 'string' && /^\/(?!\/)[^\s\\]*$/.test(value)) ||
+            'Enter an internal website path, such as /baran-townhouses.',
+        },
+      ],
+    },
+    { name: 'excerpt', type: 'textarea' },
+    { name: 'relatedProject', type: 'relationship', relationTo: 'projects' },
     {
       name: 'title',
       type: 'text',
@@ -165,6 +200,8 @@ export const Posts: CollectionConfig<'posts'> = {
       name: 'publishedAt',
       type: 'date',
       admin: {
+        description:
+          'Displayed article date. For automatic publication use Publish → Schedule publish.',
         date: {
           pickerAppearance: 'dayAndTime',
         },

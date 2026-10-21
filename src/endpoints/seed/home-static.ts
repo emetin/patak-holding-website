@@ -4,6 +4,7 @@ import type { RequiredDataFromCollectionSlug } from 'payload'
 export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
   slug: 'home',
   _status: 'published',
+    presentation: 'blocks',
   hero: {
     type: 'lowImpact',
     richText: {
@@ -86,3 +87,4 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
   title: 'Home',
   layout: [],
 }
+

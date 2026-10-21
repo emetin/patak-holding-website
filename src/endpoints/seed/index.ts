@@ -1,4 +1,4 @@
-import type { CollectionSlug, GlobalSlug, Payload, PayloadRequest, File } from 'payload'
+import type { CollectionSlug, Payload, PayloadRequest, File } from 'payload'
 
 import { contactForm as contactFormData } from './contact-form'
 import { contact as contactPageData } from './contact-page'
@@ -20,7 +20,7 @@ const collections: CollectionSlug[] = [
   'search',
 ]
 
-const globals: GlobalSlug[] = ['header', 'footer']
+const globals: ('header' | 'footer')[] = ['header', 'footer']
 
 const categories = ['Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
 
@@ -103,6 +103,7 @@ export const seed = async ({
       collection: 'users',
       data: {
         name: 'Demo Author',
+        role: 'editor',
         email: 'demo-author@example.com',
         password: 'password',
       },
@@ -296,3 +297,4 @@ async function fetchFileByURL(url: string): Promise<File> {
     size: data.byteLength,
   }
 }
+

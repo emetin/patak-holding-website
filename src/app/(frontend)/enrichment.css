@@ -1,0 +1,190 @@
+/* Editorial project content and residence discovery. */
+.patak-experience-story,
+.patak-experience-resources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  scroll-margin-top: 130px;
+}
+.patak-experience-body h3 {
+  margin: 32px 0 16px;
+}
+.patak-experience-photo {
+  grid-column: 1 / -1;
+  position: relative;
+  height: clamp(260px, 40vw, 530px);
+  overflow: hidden;
+}
+.patak-experience-photo img,
+.patak-news-image img {
+  object-fit: cover;
+}
+.patak-experience-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-block: 1px solid #173f6025;
+  padding-block: 30px;
+  gap: 28px;
+}
+.patak-experience-facts dt {
+  font-size: 12px;
+  color: #5c6b68;
+  margin-bottom: 12px;
+}
+.patak-experience-facts dd {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(23px, 3vw, 38px);
+  color: #173f60;
+}
+.patak-experience-highlights,
+.patak-news-grid,
+.patak-perspectives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 30px;
+}
+.patak-experience-highlights article {
+  padding: 28px 0;
+  border-top: 1px solid #173f6035;
+}
+.patak-experience-highlights h3 {
+  margin: 18px 0;
+}
+.patak-experience-resources figure {
+  margin: 0;
+}
+.patak-experience-resources video {
+  width: 100%;
+  display: block;
+  background: #173f60;
+  max-height: 520px;
+}
+.patak-experience-resources figcaption {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #5c6b68;
+  margin-top: 14px;
+}
+.patak-experience-place {
+  border-top: 1px solid #173f6025;
+  padding-top: 22px;
+  margin-top: 25px;
+}
+.patak-experience-place h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.patak-news-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+.patak-news-card {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #173f6030;
+  padding-bottom: 28px;
+}
+.patak-news-image {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.patak-news-card h3 {
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.25;
+  margin: 18px 0;
+}
+.patak-news-card p {
+  font-size: 15px;
+}
+.patak-news-card .patak-text-link {
+  margin-top: 18px;
+}
+.patak-leasing-guide {
+  border-block: 1px solid #173f601c;
+}
+.patak-leasing-guide ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 36px 0;
+  padding: 0;
+}
+.patak-leasing-guide li > span {
+  font-size: 13px;
+  color: #176b3a;
+}
+.patak-leasing-guide li h3 {
+  margin: 20px 0 14px;
+  font-size: 24px;
+}
+.patak-perspectives figure {
+  margin: 0;
+  padding: 30px 0;
+  border-top: 1px solid #173f6030;
+}
+.patak-perspectives blockquote {
+  font-size: 22px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+.patak-perspectives figcaption {
+  font-weight: 600;
+}
+.patak-perspectives figcaption span {
+  display: block;
+  color: #64716e;
+  font-size: 13px;
+  margin-top: 8px;
+  font-weight: 400;
+}
+.patak-residence-features {
+  padding: 24px;
+  line-height: 2;
+}
+#residence-inquiry {
+  scroll-margin-top: 130px;
+}
+.patak-question-list {
+  display: block;
+}
+.patak-question-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.patak-question-list summary::after {
+  content: '+';
+  font-size: 22px;
+  font-weight: 400;
+  color: #176b3a;
+}
+.patak-question-list details[open] summary::after {
+  content: '−';
+}
+@media (max-width: 750px) {
+  .patak-experience-story,
+  .patak-experience-resources {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .patak-leasing-guide ol {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .patak-leasing-guide li {
+    border-top: 1px solid #173f6025;
+    padding-top: 24px;
+  }
+  .patak-news-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+}

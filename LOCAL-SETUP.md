@@ -1,60 +1,55 @@
-# Patak Holdings — yerel geliştirme
+# Patak Holdings — local development
 
-Bu proje, resmi Payload website şablonunun v3.90.2 sürümünden hazırlanmıştır.
-Kaynak: https://github.com/payloadcms/payload/tree/v3.90.2/templates/website
-Kaynak commit: 6254c3bf561a205223849a6497d7dae824d4e81b
-Kişisel fork: https://github.com/emetin/payload
+Based on the official Payload website template v3.90.2:
+https://github.com/payloadcms/payload/tree/v3.90.2/templates/website
 
-## Çalıştırma
+Source commit: 6254c3bf561a205223849a6497d7dae824d4e81b
+Personal fork: https://github.com/emetin/payload
 
-Bu klasörde PowerShell açın:
+## Run
 
-```powershell
+Open PowerShell in this application folder:
+
+~~~powershell
 pnpm install
 pnpm dev
-```
+~~~
 
-Site: http://localhost:3000
-Yönetim: http://localhost:3000/admin
+Website: http://127.0.0.1:3000
+Administration: http://127.0.0.1:3000/admin
 
-İlk yönetici hesabınızı yönetim ekranından kendiniz oluşturun.
-İlk çalıştırmada resmi MongoDB dağıtımı indirilir. Yerel MongoDB yalnızca
-127.0.0.1:27018 üzerinde çalışır. Veriler `.local/mongodb`, indirilen program
-`.local/mongodb-binaries`, medya `public/media` klasöründe tutulur.
-Terminalde Ctrl+C ile kapatın. Aynı projeyi iki terminalde eşzamanlı başlatmayın.
-Yerel veritabanı geliştirme içindir; üretim verisi saklamayın.
+Create the first administrator through the setup screen. The initial run downloads the official MongoDB binary. Local MongoDB binds to 127.0.0.1:27018. Data is in .local/mongodb, binaries in .local/mongodb-binaries, and uploaded media in public/media. Stop with Ctrl+C. Do not start a second development process against the same data directory. Local MongoDB is for development, not production storage.
 
-`.env` içinde benzersiz yerel sırlar oluşturuldu. Bu dosya, veritabanı ve medya
-Git'e eklenmez. `.env.example` yalnızca örnek değerleri içerir.
+The local .env contains unique development secrets and is ignored by Git, as are database and uploaded media files. .env.example contains placeholders only. For external MongoDB, set DATABASE_URL and use pnpm dev:external. Build and start require an available database.
 
-Harici MongoDB kullanılırsa `.env` içindeki DATABASE_URL değiştirilir ve
-`pnpm dev:external` çalıştırılır. `pnpm build` ve `pnpm start` harici/çalışan
-veritabanı bağlantısı gerektirir.
+The neighboring payload-upstream checkout is a sparse source reference with fork/upstream remotes. This patak-website directory is the independent application with pinned versions and its own repository. Deploy the application repository rather than the Payload core monorepo.
 
-## Klasörlerin amacı
+## Checks
 
-Komşu `payload-upstream` klasörü kişisel fork ve upstream bağlantıları olan
-seyrek kaynak checkout'udur; Payload çekirdeğini geliştirmek için değildir.
-Bu `patak-website` klasörü bağımsız, sürümleri sabitlenmiş uygulamadır.
-Kendi yerel Git deposu vardır; henüz uzak bir uygulama deposuna gönderilmedi.
+~~~powershell
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm test:int
+$env:PLAYWRIGHT_CHANNEL = 'chrome'
+pnpm test:e2e --workers=1
+~~~
 
-## Vercel'e geçiş
+Use msedge instead of chrome if required by the installed browser. Browser tests run against the existing local server and create then remove their own QA records. Use a local database without SMTP, never production. On Windows, localhost may resolve to a different IPv6 listener; prefer 127.0.0.1.
 
-Uygulama için ayrı GitHub deposu hazırlamak, Vercel'in repo kökünden doğrudan
-derleme yapmasını sağlar. Payload çekirdeğinin monoreposunu Vercel'e bağlamayın.
+Build separately while the development server is running:
 
-1. Üretim MongoDB bağlantısı (örn. MongoDB Atlas) kurulur. PostgreSQL tercih
-   edilirse Payload adapter ve migration planı değiştirilir.
-2. Medya için Vercel Blob veya S3 adapter eklenir. Mevcut yerel dosya depolama
-   Vercel'de kalıcı değildir; bu adım tamamlanmadan üretime çıkılmaz.
-3. Üretime özel DATABASE_URL, PAYLOAD_SECRET, CRON_SECRET, PREVIEW_SECRET ve
-   NEXT_PUBLIC_SERVER_URL tanımlanır. Yerel sırları üretimde yeniden kullanmayın.
-4. Vercel preview ortamında build, CMS içerik işlemleri, medya, önizleme,
-   revalidation ve formlar doğrulanır. Sonra alan adı yönlendirilir.
+~~~powershell
+$env:NEXT_BUILD_DIR = '.next-build'
+pnpm build
+Remove-Item Env:NEXT_BUILD_DIR
+~~~
 
-## Sonraki çalışma
+Do not set NEXT_BUILD_DIR for normal production builds/start; they use .next. Set NEXT_PUBLIC_SERVER_URL to the deployment URL. SMTP is implemented but needs real credentials before delivery or password reset can be verified.
 
-Marka ve içerik envanteri → sayfa/CMS modeli → tasarım → içerik aktarımı →
-SEO/yönlendirmeler → Vercel preview ve yayın.
-Şu anda resmi şablon korunmuştur; Patak marka tasarımı ve içerik aktarımı
-henüz uygulanmamıştır.
+## CMS setup
+
+pnpm import:patak imports projects, corporate pages, project media and three starter posts without overwriting existing records. pnpm generate:types generates both types and the import map. The content-field migration is scripts/migrate-cms-ux.mts; English internal names are handled by scripts/migrate-admin-english.mts. Connected form backfill is scripts/connect-cms.mts.
+
+Add real residence codes, features, plans and availability through Residences. Do not invent prices or availability. Leasing inquiries are submitted on /baran-townhouses and tracked in the panel. Without SMTP, notification status is not-configured while the inquiry remains saved.
+
+All project interfaces and documentation use English. See ADMIN-GUIDE.md for content ownership and everyday editing. Production requires separate managed MongoDB, persistent media, secrets, email verification and backups; follow DEPLOYMENT.md before changing DNS.

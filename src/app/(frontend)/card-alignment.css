@@ -1,0 +1,58 @@
+/* Shared tracks align each content row without truncating longer titles. */
+.patak-news-grid,
+.patak-journal-grid,
+.patak-related-reading-grid {
+  align-items: stretch;
+}
+.patak-news-card,
+.patak-journal-card,
+.patak-related-reading-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+}
+.patak-news-card {
+  grid-row: span 5;
+}
+.patak-journal-card {
+  grid-row: span 6;
+}
+.patak-related-reading-card {
+  grid-row: span 4;
+}
+.patak-news-card > div:last-child,
+.patak-journal-copy,
+.patak-related-reading-card > div:last-child {
+  display: contents;
+}
+.patak-news-card .patak-text-link,
+.patak-journal-copy > .patak-text-link,
+.patak-related-reading-card .patak-text-link {
+  justify-self: start;
+  align-self: end;
+  margin-top: 24px;
+  margin-bottom: 22px;
+}
+.patak-journal-copy > .patak-article-categories {
+  margin-top: 20px;
+}
+.patak-journal-copy > p:not(.patak-eyebrow) {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+@media (min-width: 801px) {
+  .patak-leasing-guide ol > li,
+  .patak-services > a {
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .patak-leasing-guide ol > li {
+    grid-row: span 4;
+  }
+  .patak-services > a {
+    grid-row: span 5;
+  }
+}

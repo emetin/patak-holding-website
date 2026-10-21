@@ -1,41 +1,69 @@
 'use client'
-import { useHeaderTheme } from '@/providers/HeaderTheme'
+import Image from 'next/image'
 import Link from 'next/link'
+import React, { useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
-
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import type { Header } from '@/payload-types'
-
-import { Logo } from '@/components/Logo/Logo'
 import { HeaderNav } from './Nav'
 
-interface HeaderClientProps {
-  data: Header
+function subscribeScroll(callback: () => void) {
+  window.addEventListener('scroll', callback, { passive: true })
+  return () => window.removeEventListener('scroll', callback)
 }
 
-export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
-  /* Storing the value in a useState to avoid hydration errors */
-  const [theme, setTheme] = useState<string | null>(null)
-  const { headerTheme, setHeaderTheme } = useHeaderTheme()
+export const HeaderClient: React.FC<{ data: Header; logo: string }> = ({ data, logo }) => {
+  const [open, setOpen] = useState(false)
   const pathname = usePathname()
-
-  useEffect(() => {
-    setHeaderTheme(null)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname])
-
-  useEffect(() => {
-    if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [headerTheme])
-
+  const scrolled = useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > 40,
+    () => false,
+  )
+  const overPhoto =
+    pathname === '/' ||
+    pathname === '/baran-townhouses' ||
+    pathname === '/who-we-are' ||
+    pathname === '/about-us' ||
+    pathname.startsWith('/projects/') ||
+    pathname.startsWith('/residences/')
   return (
-    <header className="container relative z-20   " {...(theme ? { 'data-theme': theme } : {})}>
-      <div className="py-8 flex justify-between">
-        <Link href="/">
-          <Logo loading="eager" priority="high" className="invert dark:invert-0" />
+    <header
+      className={`patak-header ${!scrolled && !open ? `patak-header-overlay${overPhoto ? '' : ' patak-header-overlay-light'}` : 'patak-header-solid'}`}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false)
+      }}
+    >
+      <div className="patak-wrap patak-header-inner">
+        <Link
+          href="/"
+          className="patak-brand"
+          aria-label="Patak Holdings home"
+          onClick={() => setOpen(false)}
+        >
+          <Image src={logo} alt="Patak Holdings" width={210} height={68} preload />
         </Link>
-        <HeaderNav data={data} />
+        <div className={`patak-menu ${open ? 'is-open' : ''}`} id="patak-navigation">
+          <HeaderNav data={data} onNavigate={() => setOpen(false)} />
+          {data.actionLabel && data.actionUrl && (
+            <Link
+              className="patak-header-leasing"
+              href={data.actionUrl}
+              onClick={() => setOpen(false)}
+            >
+              {data.actionLabel} <ArrowUpRight size={17} />
+            </Link>
+          )}
+        </div>
+        <button
+          className="patak-menu-toggle"
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={open}
+          aria-controls="patak-navigation"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
       </div>
     </header>
   )

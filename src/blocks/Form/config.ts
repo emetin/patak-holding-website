@@ -15,6 +15,9 @@ export const FormBlock: Block = {
       name: 'form',
       type: 'relationship',
       relationTo: 'forms',
+      filterOptions: {
+        or: [{ integration: { equals: 'custom' } }, { integration: { exists: false } }],
+      },
       required: true,
     },
     {

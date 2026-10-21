@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react'
 import { useDebounce } from '@/utilities/useDebounce'
 import { useRouter } from 'next/navigation'
 
-export const Search: React.FC = () => {
+export const Search: React.FC<{ placeholder?: string | null }> = ({ placeholder }) => {
   const [value, setValue] = useState('')
   const router = useRouter()
 
@@ -30,7 +30,7 @@ export const Search: React.FC = () => {
           onChange={(event) => {
             setValue(event.target.value)
           }}
-          placeholder="Search"
+          placeholder={placeholder ?? 'Search'}
         />
         <button type="submit" className="sr-only">
           submit

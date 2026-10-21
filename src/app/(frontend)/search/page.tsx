@@ -7,6 +7,7 @@ import React from 'react'
 import { Search } from '@/search/Component'
 import PageClient from './page.client'
 import { CardPostData } from '@/components/Card'
+import { getPatakData } from '@/content/getPatakData'
 
 type Args = {
   searchParams: Promise<{
@@ -15,6 +16,8 @@ type Args = {
 }
 export default async function Page({ searchParams: searchParamsPromise }: Args) {
   const { q: query } = await searchParamsPromise
+  const { settings } = await getPatakData()
+  const content = settings.searchContent
   const payload = await getPayload({ config: configPromise })
 
   const posts = await payload.find({
@@ -60,14 +63,14 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
   })
 
   return (
-    <div className="pt-24 pb-24">
+    <main id="main-content" className="pt-24 pb-24">
       <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none text-center">
-          <h1 className="mb-8 lg:mb-16">Search</h1>
+          <h1 className="mb-8 lg:mb-16">{content?.title ?? 'Search'}</h1>
 
           <div className="max-w-[50rem] mx-auto">
-            <Search />
+            <Search placeholder={content?.placeholder} />
           </div>
         </div>
       </div>
@@ -75,14 +78,15 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
       {posts.totalDocs > 0 ? (
         <CollectionArchive posts={posts.docs as CardPostData[]} />
       ) : (
-        <div className="container">No results found.</div>
+        <div className="container">{content?.emptyMessage ?? 'No results found.'}</div>
       )}
-    </div>
+    </main>
   )
 }
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getPatakData()
   return {
-    title: `Payload Website Template Search`,
+    title: settings.searchContent?.seoTitle ?? 'Search | Patak Holdings',
   }
 }

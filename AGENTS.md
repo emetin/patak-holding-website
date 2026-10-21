@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project language
+
+All website content, administration labels, help text, validation messages, code comments and project documentation must be in English. Preserve proper company/person/place names. Do not translate the interface into Turkish based on the language used in chat; conversations with the user may remain in Turkish.

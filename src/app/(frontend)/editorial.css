@@ -1,0 +1,233 @@
+.patak-article-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 760px);
+  justify-content: space-between;
+  gap: 64px;
+  padding-block: 55px 35px;
+  align-items: start;
+}
+.patak-article-layout-single {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+.patak-article-sidebar {
+  position: sticky;
+  top: 130px;
+}
+.patak-article-sidebar a {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 12px 0;
+  border-bottom: 1px solid #173f601c;
+  color: #173f60;
+}
+.patak-article-sidebar a:hover {
+  color: #176b3a;
+}
+.patak-article-keypoints {
+  padding: 25px;
+  background: #dce8de60;
+  margin-bottom: 30px;
+}
+.patak-article-keypoints ul {
+  padding-left: 18px;
+  margin-top: 16px;
+}
+.patak-article-keypoints li {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+.patak-article-body {
+  min-width: 0;
+}
+.patak-article-body > section {
+  scroll-margin-top: 130px;
+  margin-bottom: 32px;
+}
+.patak-article-body .payload-richtext {
+  margin-inline: 0;
+}
+.patak-journal-cover {
+  margin-block: 0;
+}
+.patak-journal-cover figcaption {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #62716b;
+  padding-top: 14px;
+}
+.patak-article-byline {
+  font-size: 13px !important;
+  margin-top: 20px !important;
+}
+.patak-related-reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; margin-top: 35px; }
+.patak-related-reading-card { display: flex; flex-direction: column; border-bottom: 1px solid #173f6025; }
+.patak-related-reading-image { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+.patak-related-reading-image img { object-fit: cover; }
+.patak-related-reading-card > div:last-child { padding-block: 24px; display: flex; flex-direction: column; flex: 1; }
+.patak-related-reading-card h3 { font-size: 24px; line-height: 1.3; margin-bottom: 16px; }
+.patak-related-reading-card p { font-size: 14px; }
+.patak-related-reading-card .patak-text-link { margin-top: auto; padding-top: 20px; }
+.patak-article-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #176b3a;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.patak-article-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  border-block: 1px solid #173f6020;
+}
+.patak-article-next > div {
+  max-width: 700px;
+}
+.patak-article-next .patak-button {
+  flex-shrink: 0;
+}
+.patak-company-timeline {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+}
+.patak-company-timeline li {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 35px;
+  padding: 30px 0;
+  border-top: 1px solid #173f6025;
+}
+.patak-company-timeline li > span {
+  font-size: 40px;
+  color: #176b3a;
+}
+.patak-company-timeline h3 {
+  margin-bottom: 15px;
+}
+.patak-company-timeline p {
+  max-width: 780px;
+}
+.patak-residence-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 32px;
+}
+.patak-residence-directory article {
+  border-bottom: 1px solid #173f6030;
+}
+.patak-residence-photo {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+}
+.patak-residence-photo img {
+  object-fit: cover;
+}
+.patak-residence-photo > span {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  color: white;
+  background: #173f60c9;
+  padding: 7px 12px;
+  font-size: 11px;
+}
+.patak-residence-copy {
+  padding: 28px 0;
+}
+.patak-residence-copy h3 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+.patak-residence-copy ul {
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.patak-residence-price {
+  color: #173f60;
+  font-weight: 600;
+}
+.patak-residence-actions {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.patak-residence-empty {
+  padding: clamp(25px, 5vw, 60px);
+  background: #dce8de55;
+}
+.patak-residence-empty h3 {
+  font-size: clamp(28px, 3vw, 38px);
+  margin-bottom: 20px;
+}
+.patak-residence-empty p {
+  max-width: 780px;
+}
+.patak-residence-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-bottom: 1px solid #173f6025;
+  margin-bottom: 20px;
+}
+.patak-residence-filters button {
+  background: none;
+  padding: 14px 0;
+  border-bottom: 2px solid transparent;
+  color: #626f6b;
+  font-size: 13px;
+  cursor: pointer;
+}
+.patak-residence-filters button[aria-pressed='true'] {
+  border-color: #173f60;
+  color: #173f60;
+}
+.patak-residence-filters button span {
+  margin-left: 10px;
+  font-size: 11px;
+}
+.patak-lightbox-caption {
+  color: white;
+  text-align: center;
+  font-size: 13px !important;
+  margin: 14px auto 0;
+  max-width: 90vw;
+}
+#leasing-inquiry {
+  scroll-margin-top: 130px;
+}
+@media (max-width: 950px) {
+  .patak-article-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .patak-article-sidebar {
+    position: static;
+  }
+  .patak-article-sidebar nav {
+    display: none;
+  }
+  .patak-article-next {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 650px) {
+  .patak-company-timeline li {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .patak-residence-photo {
+    height: 280px;
+  }
+}

@@ -11,6 +11,7 @@ export const contact: (args: ContactArgs) => RequiredDataFromCollectionSlug<'pag
   return {
     slug: 'contact',
     _status: 'published',
+    presentation: 'blocks',
     hero: {
       type: 'none',
     },
@@ -54,3 +55,4 @@ export const contact: (args: ContactArgs) => RequiredDataFromCollectionSlug<'pag
     title: 'Contact',
   }
 }
+

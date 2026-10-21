@@ -72,6 +72,12 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    projects: Project;
+    units: Unit;
+    'leasing-requests': LeasingRequest;
+    'contact-requests': ContactRequest;
+    'newsletter-subscribers': NewsletterSubscriber;
+    'request-limits': RequestLimit;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -94,6 +100,12 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    units: UnitsSelect<false> | UnitsSelect<true>;
+    'leasing-requests': LeasingRequestsSelect<false> | LeasingRequestsSelect<true>;
+    'contact-requests': ContactRequestsSelect<false> | ContactRequestsSelect<true>;
+    'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
+    'request-limits': RequestLimitsSelect<false> | RequestLimitsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -112,10 +124,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'site-settings': SiteSetting;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -152,12 +166,512 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Open an existing page by name to edit its content while preserving the design. Use flexible blocks for new pages, then add a link in Header or Footer.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: string;
+  editorialVersion?: number | null;
+  enrichmentVersion?: number | null;
+  cmsContentVersion?: number | null;
+  /**
+   * Keep the designed layout for existing pages. Use flexible blocks to build content at new URLs.
+   */
+  presentation: 'patak' | 'blocks';
   title: string;
+  websiteContent?: {
+    /**
+     * Displayed at the top of the page. Line breaks are preserved.
+     */
+    heading?: string | null;
+    introduction?: string | null;
+    eyebrow?: string | null;
+    caption?: string | null;
+    button?: string | null;
+    secondaryButton?: string | null;
+    heroImage?: (string | null) | Media;
+    storyTitle?: string | null;
+    storyLead?: string | null;
+    /**
+     * Separate paragraphs with a blank line.
+     */
+    storyBody?: string | null;
+  };
+  sections?: {
+    littleRiverFeature?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      url?: string | null;
+      image?: (string | null) | Media;
+      caption?: string | null;
+      secondaryButton?: string | null;
+      secondaryUrl?: string | null;
+    };
+    littleRiverOverview?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      detail?: string | null;
+      button?: string | null;
+      url?: string | null;
+      image?: (string | null) | Media;
+      caption?: string | null;
+      secondaryButton?: string | null;
+      secondaryUrl?: string | null;
+    };
+    littleRiverHighlights?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      image?: (string | null) | Media;
+      caption?: string | null;
+      secondaryButton?: string | null;
+      secondaryUrl?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    littleRiverSources?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      detail?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            url?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    littleRiverMap?: {
+      enabled?: boolean | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      caption?: string | null;
+    };
+    baranJournal?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      button?: string | null;
+      url?: string | null;
+    };
+    aboutTimeline?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      items?:
+        | {
+            value?: string | null;
+            title?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    aboutApproach?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    aboutJournal?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+    };
+    homeJourney?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      url?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            image?: (string | null) | Media;
+            label?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    homeJournal?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+    };
+    homeQuestions?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    homeIntro?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      detail?: string | null;
+      button?: string | null;
+      url?: string | null;
+    };
+    homePortfolio?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+    };
+    homeLeasing?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      image?: (string | null) | Media;
+      button?: string | null;
+      url?: string | null;
+      items?:
+        | {
+            value?: string | null;
+            label?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    homeServices?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            image?: (string | null) | Media;
+            label?: string | null;
+            text?: string | null;
+            url?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    aboutStory?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      detail?: string | null;
+      button?: string | null;
+      url?: string | null;
+    };
+    aboutFacts?: {
+      enabled?: boolean | null;
+      text?: string | null;
+      items?:
+        | {
+            value?: string | null;
+            label?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    aboutFocus?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            text?: string | null;
+            url?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    founder?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      detail?: string | null;
+      image?: (string | null) | Media;
+      caption?: string | null;
+      button?: string | null;
+      url?: string | null;
+      items?:
+        | {
+            value?: string | null;
+            label?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    aboutPortfolio?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+    };
+    contactChannels?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      detail?: string | null;
+      button?: string | null;
+      secondaryButton?: string | null;
+    };
+    contactInquiry?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      url?: string | null;
+      items?:
+        | {
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    contactRouting?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      items?:
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            text?: string | null;
+            label?: string | null;
+            url?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    contactFAQ?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    contactEnding?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+    };
+    companies?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      button?: string | null;
+      items?:
+        | {
+            title?: string | null;
+            eyebrow?: string | null;
+            url?: string | null;
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    baranFacts?: {
+      enabled?: boolean | null;
+      items?:
+        | {
+            value?: string | null;
+            label?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    baranOverview?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+    };
+    baranGallery?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+    };
+    baranDesign?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      images?:
+        | {
+            image: string | Media;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    baranUnits?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      secondaryButton?: string | null;
+      detail?: string | null;
+      text?: string | null;
+      button?: string | null;
+      url?: string | null;
+    };
+    baranLeasing?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      secondaryButton?: string | null;
+      secondaryUrl?: string | null;
+    };
+    baranLocation?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+    };
+    baranInquiry?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      items?:
+        | {
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+  };
+  /**
+   * Add optional content to the designed page. Edit existing sections using the fields above. Additional blocks can be reordered within this area.
+   */
+  additionalSections?: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[] | null;
   hero: {
     type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
     richText?: {
@@ -201,7 +715,7 @@ export interface Page {
       | null;
     media?: (string | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout?: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -221,62 +735,20 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
- */
-export interface Post {
-  id: string;
-  title: string;
-  heroImage?: (string | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  relatedPosts?: (string | Post)[] | null;
-  categories?: (string | Category)[] | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (string | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
+ * Website images and files. After uploading, select the file in the relevant page or project image field.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: string;
-  alt?: string | null;
+  sourceUrl?: string | null;
+  credit?: string | null;
+  rightsNotes?: string | null;
+  sourceKey?: string | null;
+  kind: 'photograph' | 'render' | 'concept' | 'floor-plan' | 'brand' | 'film' | 'brochure';
+  project?: (string | null) | Project;
+  alt: string;
   caption?: {
     root: {
       type: string;
@@ -292,6 +764,8 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   folder?: (string | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -364,6 +838,161 @@ export interface Media {
   };
 }
 /**
+ * Edit project information, photography and page sections here. Featured projects and slide text control the homepage presentation. Preview before publishing.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: string;
+  enrichmentVersion?: number | null;
+  cmsContentVersion?: number | null;
+  name: string;
+  slug: string;
+  location: string;
+  /**
+   * Enter a verified street address only. Leave empty for concepts or unconfirmed addresses.
+   */
+  address?: string | null;
+  type: 'Residential' | 'Commercial' | 'Office & showroom' | 'Hospitality';
+  status: 'Completed' | 'Under construction' | 'Concept & prototype';
+  leasing?: boolean | null;
+  description: string;
+  /**
+   * Optional sections appear only when content is supplied. Add verified information; do not use estimates as confirmed facts.
+   */
+  experience?: {
+    visibility?: {
+      story?: boolean | null;
+      facts?: boolean | null;
+      highlights?: boolean | null;
+      resources?: boolean | null;
+      location?: boolean | null;
+      faq?: boolean | null;
+    };
+    storyEyebrow?: string | null;
+    locationEyebrow?: string | null;
+    faqEyebrow?: string | null;
+    brochureLabel?: string | null;
+    highlightsHeading?: string | null;
+    resourcesHeading?: string | null;
+    faqHeading?: string | null;
+    heading?: string | null;
+    introduction?: string | null;
+    /**
+     * Separate paragraphs with a blank line.
+     */
+    story?: string | null;
+    image?: (string | null) | Media;
+    approachHeading?: string | null;
+    approach?: string | null;
+    facts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    highlights?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Upload an optimized clip within the current 15 MB file limit. Larger films require a separate streaming workflow.
+     */
+    video?: (string | null) | Media;
+    videoCaption?: string | null;
+    brochure?: (string | null) | Media;
+    locationHeading?: string | null;
+    locationText?: string | null;
+    places?:
+      | {
+          name: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    faq?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Edit Baran page sections in Pages → Baran Townhouses / Leasing. Manage project photography and technical information here.
+   */
+  content?: {
+    journal?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      button?: string | null;
+      url?: string | null;
+    };
+    overview?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+    };
+    gallery?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+    };
+    location?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+      text?: string | null;
+    };
+    related?: {
+      enabled?: boolean | null;
+      eyebrow?: string | null;
+      /**
+       * Line breaks are preserved on the website.
+       */
+      title?: string | null;
+    };
+  };
+  cover: string | Media;
+  gallery?:
+    | {
+        image: string | Media;
+        id?: string | null;
+      }[]
+    | null;
+  featured?: boolean | null;
+  /**
+   * Line breaks are preserved on the homepage slide.
+   */
+  heroTitle?: string | null;
+  heroDescription?: string | null;
+  order?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-folders".
  */
@@ -388,57 +1017,6 @@ export interface FolderInterface {
   folderType?: 'media'[] | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: string;
-  title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  parent?: (string | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (string | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: string;
-  name?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -487,6 +1065,130 @@ export interface CallToActionBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'cta';
+}
+/**
+ * Write the article in Content; add photographs with the editor Media block and set the cover image. Save draft → Preview → Publish changes. For automatic publication, use the arrow beside Publish → Schedule publish, choose Publish, date and timezone, then Save. Published At is the display date, not the scheduler.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: string;
+  editorialKey?: string | null;
+  byline?: string | null;
+  coverCaption?: string | null;
+  keyPoints?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  callToAction?: {
+    heading?: string | null;
+    text?: string | null;
+    label?: string | null;
+    url?: string | null;
+  };
+  excerpt?: string | null;
+  relatedProject?: (string | null) | Project;
+  title: string;
+  heroImage?: (string | null) | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedPosts?: (string | Post)[] | null;
+  categories?: (string | Category)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Displayed article date. For automatic publication use Publish → Schedule publish.
+   */
+  publishedAt?: string | null;
+  authors?: (string | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  parent?: (string | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (string | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: string;
+  role: 'admin' | 'editor' | 'leasing';
+  name?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -609,11 +1311,41 @@ export interface FormBlock {
   blockType: 'formBlock';
 }
 /**
+ * Website Contact and Leasing forms are connected here. Custom forms can be placed in a page Form block.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forms".
  */
 export interface Form {
   id: string;
+  integration?: ('custom' | 'contact' | 'leasing') | null;
+  integrationKey?: string | null;
+  websiteContent?: {
+    managementVersion?: number | null;
+    heading?: string | null;
+    introduction?: string | null;
+    successMessage?: string | null;
+    successHeading?: string | null;
+    savingLabel?: string | null;
+    referenceLabel?: string | null;
+    messagePlaceholder?: string | null;
+    viewingPlaceholder?: string | null;
+    optionalLabel?: string | null;
+    viewingHelp?: string | null;
+    privacyText?: string | null;
+    fieldLabels?: {
+      name?: string | null;
+      email?: string | null;
+      phone?: string | null;
+      message?: string | null;
+      topic?: string | null;
+      unit?: string | null;
+      moveIn?: string | null;
+      viewingMode?: string | null;
+      viewingNotes?: string | null;
+      contactPreference?: string | null;
+    };
+  };
   title: string;
   fields?:
     | (
@@ -774,6 +1506,136 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Publish verified residence details to create a dedicated page. Drafts and private prices remain restricted.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "units".
+ */
+export interface Unit {
+  id: string;
+  code: string;
+  /**
+   * Generated from the residence code on first save. Keep this stable after publication.
+   */
+  slug: string;
+  project: string | Project;
+  title?: string | null;
+  description?: string | null;
+  cover?: (string | null) | Media;
+  gallery?:
+    | {
+        image: string | Media;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  availability: 'inquire' | 'available' | 'reserved' | 'leased';
+  bedrooms: number;
+  bathrooms: number;
+  carSpaces?: number | null;
+  area?: number | null;
+  areaUnit?: ('sq ft' | 'm²') | null;
+  monthlyRent?: number | null;
+  currency?: ('USD' | 'TRY') | null;
+  showPrice?: boolean | null;
+  floorPlan?: (string | null) | Media;
+  features?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leasing-requests".
+ */
+export interface LeasingRequest {
+  id: string;
+  reference: string;
+  idempotencyKey: string;
+  payloadHash: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  project: string | Project;
+  unit?: (string | null) | Unit;
+  moveIn?: string | null;
+  viewingMode?: ('none' | 'in-person' | 'remote') | null;
+  viewingNotes?: string | null;
+  contactPreference?: ('email' | 'phone') | null;
+  message?: string | null;
+  status: 'new' | 'contacted' | 'viewing' | 'application' | 'completed' | 'cancelled';
+  assignedTo?: (string | null) | User;
+  followUpAt?: string | null;
+  internalNotes?: string | null;
+  notificationStatus?: ('pending' | 'sent' | 'failed' | 'not-configured') | null;
+  teamNotifiedAt?: string | null;
+  customerNotifiedAt?: string | null;
+  notificationAttempts?: number | null;
+  processingUntil?: string | null;
+  nextAttemptAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Website contact inquiries. Update status, assign an owner and schedule follow-up. Messages are private.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-requests".
+ */
+export interface ContactRequest {
+  id: string;
+  notificationStatus?: ('pending' | 'sent' | 'failed' | 'not-configured') | null;
+  teamNotifiedAt?: string | null;
+  customerNotifiedAt?: string | null;
+  notificationAttempts?: number | null;
+  nextAttemptAt?: string | null;
+  name: string;
+  email: string;
+  phone?: string | null;
+  topic: 'Project information' | 'Commercial property' | 'Partnership' | 'General inquiry';
+  message: string;
+  reference: string;
+  status?: ('new' | 'contacted' | 'closed') | null;
+  notes?: string | null;
+  assignedTo?: (string | null) | User;
+  followUpAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Newsletter sign-ups collected from the website footer. Email campaigns are managed separately.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers".
+ */
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  status: 'subscribed' | 'unsubscribed';
+  consentedAt: string;
+  consentText: string;
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "request-limits".
+ */
+export interface RequestLimit {
+  id: string;
+  key: string;
+  expiresAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -800,11 +1662,17 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * Review all answers. Track custom forms here; connected Contact and Leasing forms are followed up in their linked inquiry.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */
 export interface FormSubmission {
   id: string;
+  senderName?: string | null;
+  senderPhone?: string | null;
+  senderEmail?: string | null;
+  messagePreview?: string | null;
   form: string | Form;
   submissionData?:
     | {
@@ -813,6 +1681,18 @@ export interface FormSubmission {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Private staff tracking. Original submitted answers remain unchanged.
+   */
+  workflow?: {
+    status?: ('new' | 'contacted' | 'closed') | null;
+    assignedTo?: (string | null) | User;
+    followUpAt?: string | null;
+    notes?: string | null;
+  };
+  sourceKey?: string | null;
+  contactRequest?: (string | null) | ContactRequest;
+  leasingRequest?: (string | null) | LeasingRequest;
   updatedAt: string;
   createdAt: string;
 }
@@ -984,6 +1864,30 @@ export interface PayloadLockedDocument {
         value: string | User;
       } | null)
     | ({
+        relationTo: 'projects';
+        value: string | Project;
+      } | null)
+    | ({
+        relationTo: 'units';
+        value: string | Unit;
+      } | null)
+    | ({
+        relationTo: 'leasing-requests';
+        value: string | LeasingRequest;
+      } | null)
+    | ({
+        relationTo: 'contact-requests';
+        value: string | ContactRequest;
+      } | null)
+    | ({
+        relationTo: 'newsletter-subscribers';
+        value: string | NewsletterSubscriber;
+      } | null)
+    | ({
+        relationTo: 'request-limits';
+        value: string | RequestLimit;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: string | Redirect;
       } | null)
@@ -1050,7 +1954,482 @@ export interface PayloadMigration {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  editorialVersion?: T;
+  enrichmentVersion?: T;
+  cmsContentVersion?: T;
+  presentation?: T;
   title?: T;
+  websiteContent?:
+    | T
+    | {
+        heading?: T;
+        introduction?: T;
+        eyebrow?: T;
+        caption?: T;
+        button?: T;
+        secondaryButton?: T;
+        heroImage?: T;
+        storyTitle?: T;
+        storyLead?: T;
+        storyBody?: T;
+      };
+  sections?:
+    | T
+    | {
+        littleRiverFeature?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              url?: T;
+              image?: T;
+              caption?: T;
+              secondaryButton?: T;
+              secondaryUrl?: T;
+            };
+        littleRiverOverview?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              detail?: T;
+              button?: T;
+              url?: T;
+              image?: T;
+              caption?: T;
+              secondaryButton?: T;
+              secondaryUrl?: T;
+            };
+        littleRiverHighlights?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              image?: T;
+              caption?: T;
+              secondaryButton?: T;
+              secondaryUrl?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        littleRiverSources?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              detail?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    url?: T;
+                    id?: T;
+                  };
+            };
+        littleRiverMap?:
+          | T
+          | {
+              enabled?: T;
+              title?: T;
+              text?: T;
+              caption?: T;
+            };
+        baranJournal?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              button?: T;
+              url?: T;
+            };
+        aboutTimeline?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        aboutApproach?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        aboutJournal?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+            };
+        homeJourney?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              url?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    image?: T;
+                    label?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        homeJournal?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        homeQuestions?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        homeIntro?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              detail?: T;
+              button?: T;
+              url?: T;
+            };
+        homePortfolio?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+            };
+        homeLeasing?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              image?: T;
+              button?: T;
+              url?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+            };
+        homeServices?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    image?: T;
+                    label?: T;
+                    text?: T;
+                    url?: T;
+                    id?: T;
+                  };
+            };
+        aboutStory?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              detail?: T;
+              button?: T;
+              url?: T;
+            };
+        aboutFacts?:
+          | T
+          | {
+              enabled?: T;
+              text?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+            };
+        aboutFocus?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    url?: T;
+                    id?: T;
+                  };
+            };
+        founder?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              detail?: T;
+              image?: T;
+              caption?: T;
+              button?: T;
+              url?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+            };
+        aboutPortfolio?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+            };
+        contactChannels?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              detail?: T;
+              button?: T;
+              secondaryButton?: T;
+            };
+        contactInquiry?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              url?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        contactRouting?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              items?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    text?: T;
+                    label?: T;
+                    url?: T;
+                    id?: T;
+                  };
+            };
+        contactFAQ?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        contactEnding?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+            };
+        companies?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              button?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    eyebrow?: T;
+                    url?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        baranFacts?:
+          | T
+          | {
+              enabled?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+            };
+        baranOverview?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        baranGallery?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        baranDesign?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              images?:
+                | T
+                | {
+                    image?: T;
+                    id?: T;
+                  };
+            };
+        baranUnits?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              secondaryButton?: T;
+              detail?: T;
+              text?: T;
+              button?: T;
+              url?: T;
+            };
+        baranLeasing?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              secondaryButton?: T;
+              secondaryUrl?: T;
+            };
+        baranLocation?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        baranInquiry?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+            };
+      };
+  additionalSections?:
+    | T
+    | {
+        cta?: T | CallToActionBlockSelect<T>;
+        content?: T | ContentBlockSelect<T>;
+        mediaBlock?: T | MediaBlockSelect<T>;
+        archive?: T | ArchiveBlockSelect<T>;
+        formBlock?: T | FormBlockSelect<T>;
+      };
   hero?:
     | T
     | {
@@ -1185,6 +2564,25 @@ export interface FormBlockSelect<T extends boolean = true> {
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
+  editorialKey?: T;
+  byline?: T;
+  coverCaption?: T;
+  keyPoints?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  callToAction?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        label?: T;
+        url?: T;
+      };
+  excerpt?: T;
+  relatedProject?: T;
   title?: T;
   heroImage?: T;
   content?: T;
@@ -1216,8 +2614,16 @@ export interface PostsSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  sourceUrl?: T;
+  credit?: T;
+  rightsNotes?: T;
+  sourceKey?: T;
+  kind?: T;
+  project?: T;
   alt?: T;
   caption?: T;
+  prefix?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1330,6 +2736,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  role?: T;
   name?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1348,6 +2755,257 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  enrichmentVersion?: T;
+  cmsContentVersion?: T;
+  name?: T;
+  slug?: T;
+  location?: T;
+  address?: T;
+  type?: T;
+  status?: T;
+  leasing?: T;
+  description?: T;
+  experience?:
+    | T
+    | {
+        visibility?:
+          | T
+          | {
+              story?: T;
+              facts?: T;
+              highlights?: T;
+              resources?: T;
+              location?: T;
+              faq?: T;
+            };
+        storyEyebrow?: T;
+        locationEyebrow?: T;
+        faqEyebrow?: T;
+        brochureLabel?: T;
+        highlightsHeading?: T;
+        resourcesHeading?: T;
+        faqHeading?: T;
+        heading?: T;
+        introduction?: T;
+        story?: T;
+        image?: T;
+        approachHeading?: T;
+        approach?: T;
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        highlights?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        video?: T;
+        videoCaption?: T;
+        brochure?: T;
+        locationHeading?: T;
+        locationText?: T;
+        places?:
+          | T
+          | {
+              name?: T;
+              description?: T;
+              id?: T;
+            };
+        faq?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+      };
+  content?:
+    | T
+    | {
+        journal?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              button?: T;
+              url?: T;
+            };
+        overview?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        gallery?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+            };
+        location?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        related?:
+          | T
+          | {
+              enabled?: T;
+              eyebrow?: T;
+              title?: T;
+            };
+      };
+  cover?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  featured?: T;
+  heroTitle?: T;
+  heroDescription?: T;
+  order?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "units_select".
+ */
+export interface UnitsSelect<T extends boolean = true> {
+  code?: T;
+  slug?: T;
+  project?: T;
+  title?: T;
+  description?: T;
+  cover?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  availability?: T;
+  bedrooms?: T;
+  bathrooms?: T;
+  carSpaces?: T;
+  area?: T;
+  areaUnit?: T;
+  monthlyRent?: T;
+  currency?: T;
+  showPrice?: T;
+  floorPlan?: T;
+  features?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leasing-requests_select".
+ */
+export interface LeasingRequestsSelect<T extends boolean = true> {
+  reference?: T;
+  idempotencyKey?: T;
+  payloadHash?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  project?: T;
+  unit?: T;
+  moveIn?: T;
+  viewingMode?: T;
+  viewingNotes?: T;
+  contactPreference?: T;
+  message?: T;
+  status?: T;
+  assignedTo?: T;
+  followUpAt?: T;
+  internalNotes?: T;
+  notificationStatus?: T;
+  teamNotifiedAt?: T;
+  customerNotifiedAt?: T;
+  notificationAttempts?: T;
+  processingUntil?: T;
+  nextAttemptAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-requests_select".
+ */
+export interface ContactRequestsSelect<T extends boolean = true> {
+  notificationStatus?: T;
+  teamNotifiedAt?: T;
+  customerNotifiedAt?: T;
+  notificationAttempts?: T;
+  nextAttemptAt?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  topic?: T;
+  message?: T;
+  reference?: T;
+  status?: T;
+  notes?: T;
+  assignedTo?: T;
+  followUpAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers_select".
+ */
+export interface NewsletterSubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  consentedAt?: T;
+  consentText?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "request-limits_select".
+ */
+export interface RequestLimitsSelect<T extends boolean = true> {
+  key?: T;
+  expiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1370,6 +3028,38 @@ export interface RedirectsSelect<T extends boolean = true> {
  * via the `definition` "forms_select".
  */
 export interface FormsSelect<T extends boolean = true> {
+  integration?: T;
+  integrationKey?: T;
+  websiteContent?:
+    | T
+    | {
+        managementVersion?: T;
+        heading?: T;
+        introduction?: T;
+        successMessage?: T;
+        successHeading?: T;
+        savingLabel?: T;
+        referenceLabel?: T;
+        messagePlaceholder?: T;
+        viewingPlaceholder?: T;
+        optionalLabel?: T;
+        viewingHelp?: T;
+        privacyText?: T;
+        fieldLabels?:
+          | T
+          | {
+              name?: T;
+              email?: T;
+              phone?: T;
+              message?: T;
+              topic?: T;
+              unit?: T;
+              moveIn?: T;
+              viewingMode?: T;
+              viewingNotes?: T;
+              contactPreference?: T;
+            };
+      };
   title?: T;
   fields?:
     | T
@@ -1503,6 +3193,10 @@ export interface FormsSelect<T extends boolean = true> {
  * via the `definition` "form-submissions_select".
  */
 export interface FormSubmissionsSelect<T extends boolean = true> {
+  senderName?: T;
+  senderPhone?: T;
+  senderEmail?: T;
+  messagePreview?: T;
   form?: T;
   submissionData?:
     | T
@@ -1511,6 +3205,17 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  workflow?:
+    | T
+    | {
+        status?: T;
+        assignedTo?: T;
+        followUpAt?: T;
+        notes?: T;
+      };
+  sourceKey?: T;
+  contactRequest?: T;
+  leasingRequest?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1625,11 +3330,14 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Website header navigation. Edit link labels and their order here.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
   id: string;
+  cmsContentVersion?: number | null;
   navItems?:
     | {
         link: {
@@ -1650,15 +3358,21 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
+  actionLabel?: string | null;
+  actionUrl?: string | null;
+  showSearch?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
+ * All footer links and text. Phone, address and logo come from Company settings.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
   id: string;
+  cmsContentVersion?: number | null;
   navItems?:
     | {
         link: {
@@ -1679,6 +3393,117 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
+  tagline?: string | null;
+  description?: string | null;
+  officeLabel?: string | null;
+  copyright?: string | null;
+  locations?: string | null;
+  newsletter?: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    description?: string | null;
+    emailLabel?: string | null;
+    button?: string | null;
+    consent?: string | null;
+    success?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Logo, phone and address are shared across the website. Edit page text in Pages.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: string;
+  searchContent?: {
+    title?: string | null;
+    placeholder?: string | null;
+    emptyMessage?: string | null;
+    seoTitle?: string | null;
+  };
+  socialImage?: (string | null) | Media;
+  /**
+   * Select a small square brand image. The bundled SVG is used when no file is selected.
+   */
+  favicon?: (string | null) | Media;
+  journalContent?: {
+    title?: string | null;
+    description?: string | null;
+    breadcrumb?: string | null;
+    button?: string | null;
+    emptyMessage?: string | null;
+    seoTitle?: string | null;
+    seoDescription?: string | null;
+  };
+  perspectivesContent?: {
+    enabled?: boolean | null;
+    eyebrow?: string | null;
+    title?: string | null;
+  };
+  /**
+   * Add genuine, approved quotes only. This section stays hidden until entries are supplied.
+   */
+  testimonials?:
+    | {
+        quote: string;
+        name: string;
+        role?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cmsContentVersion?: number | null;
+  name: string;
+  phone: string;
+  address: string;
+  logo: string | Media;
+  officeLabel: string;
+  /**
+   * Disable after importing CMS content. Unpublished CMS projects will then never reappear from sample data.
+   */
+  fallbackContent?: boolean | null;
+  homeTitle?: string | null;
+  homeDescription?: string | null;
+  introTitle?: string | null;
+  introBody?: string | null;
+  socialLinks?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave a field empty to use the existing approved page copy. Line breaks in hero titles are preserved.
+   */
+  corporateContent?: {
+    aboutTitle?: string | null;
+    aboutDescription?: string | null;
+    storyTitle?: string | null;
+    storyLead?: string | null;
+    /**
+     * Separate paragraphs with an empty line.
+     */
+    storyBody?: string | null;
+    contactTitle?: string | null;
+    contactDescription?: string | null;
+  };
+  sharedContact?: {
+    enabled?: boolean | null;
+    eyebrow?: string | null;
+    /**
+     * Line breaks are preserved on the website.
+     */
+    title?: string | null;
+    text?: string | null;
+    button?: string | null;
+    url?: string | null;
+    secondaryButton?: string | null;
+    detail?: string | null;
+    caption?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1687,6 +3512,7 @@ export interface Footer {
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
+  cmsContentVersion?: T;
   navItems?:
     | T
     | {
@@ -1701,6 +3527,9 @@ export interface HeaderSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  actionLabel?: T;
+  actionUrl?: T;
+  showSearch?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1710,6 +3539,7 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  cmsContentVersion?: T;
   navItems?:
     | T
     | {
@@ -1723,6 +3553,109 @@ export interface FooterSelect<T extends boolean = true> {
               label?: T;
             };
         id?: T;
+      };
+  tagline?: T;
+  description?: T;
+  officeLabel?: T;
+  copyright?: T;
+  locations?: T;
+  newsletter?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        description?: T;
+        emailLabel?: T;
+        button?: T;
+        consent?: T;
+        success?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  searchContent?:
+    | T
+    | {
+        title?: T;
+        placeholder?: T;
+        emptyMessage?: T;
+        seoTitle?: T;
+      };
+  socialImage?: T;
+  favicon?: T;
+  journalContent?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        breadcrumb?: T;
+        button?: T;
+        emptyMessage?: T;
+        seoTitle?: T;
+        seoDescription?: T;
+      };
+  perspectivesContent?:
+    | T
+    | {
+        enabled?: T;
+        eyebrow?: T;
+        title?: T;
+      };
+  testimonials?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        role?: T;
+        id?: T;
+      };
+  cmsContentVersion?: T;
+  name?: T;
+  phone?: T;
+  address?: T;
+  logo?: T;
+  officeLabel?: T;
+  fallbackContent?: T;
+  homeTitle?: T;
+  homeDescription?: T;
+  introTitle?: T;
+  introBody?: T;
+  socialLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  corporateContent?:
+    | T
+    | {
+        aboutTitle?: T;
+        aboutDescription?: T;
+        storyTitle?: T;
+        storyLead?: T;
+        storyBody?: T;
+        contactTitle?: T;
+        contactDescription?: T;
+      };
+  sharedContact?:
+    | T
+    | {
+        enabled?: T;
+        eyebrow?: T;
+        title?: T;
+        text?: T;
+        button?: T;
+        url?: T;
+        secondaryButton?: T;
+        detail?: T;
+        caption?: T;
       };
   updatedAt?: T;
   createdAt?: T;
